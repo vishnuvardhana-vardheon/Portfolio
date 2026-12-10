@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vishnu Reddy · Founder, Vardheon</title>
+<meta name="description" content="Founder of Vardheon. Building apps & games. AI and tech, explained in Kannada.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishnu Reddy · Founder, Vardheon">
+<meta property="og:description" content="Building apps & games. AI and tech, explained in Kannada.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0b'/><text x='50%' y='58%' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23d4b47a'>V</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: rgba(255,255,255,0.035);
+    --surface-hover: rgba(255,255,255,0.065);
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(212,180,122,0.55);
+    --text: #f4f2ed;
+    --muted: #94918a;
+    --gold: #d4b47a;
+    --gold-soft: rgba(212,180,122,0.12);
+    --green: #6fcf97;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center;
+    padding: max(48px, env(safe-area-inset-top)) 20px 40px;
+    position: relative; overflow-x: hidden;
+  }
+  /* soft ambient glow + grain */
+  body::before {
+    content: ""; position: fixed; inset: -20% -20% auto -20%; height: 70vh;
+    background:
+      radial-gradient(40% 50% at 30% 30%, rgba(212,180,122,0.16), transparent 70%),
+      radial-gradient(35% 45% at 75% 20%, rgba(120,140,255,0.08), transparent 70%);
+    filter: blur(20px); pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  main { width: 100%; max-width: 440px; position: relative; z-index: 1; }
+
+  /* top bar */
+  .topbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--muted); cursor: pointer; transition: all .2s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .icon-btn svg { width: 17px; height: 17px; }
+
+  /* header */
+  header { text-align: center; margin-bottom: 26px; }
+  .avatar-wrap {
+    width: 104px; height: 104px; margin: 0 auto 20px; border-radius: 50%; padding: 2px;
+    background: conic-gradient(from 180deg, var(--gold), rgba(212,180,122,0.15), var(--gold), rgba(212,180,122,0.15), var(--gold));
+    animation: spin 14s linear infinite;
+  }
+  .avatar {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #1d1c1a, #0d0d0e);
+    display: grid; place-items: center; overflow: hidden;
+    animation: spin 14s linear infinite reverse;
+    font-family: "Fraunces", Georgia, serif; font-size: 36px; color: var(--gold); letter-spacing: 1px;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: -0.2px; }
+  .verified { display: inline-block; vertical-align: middle; margin-left: 6px; color: var(--gold); }
+  .verified svg { width: 18px; height: 18px; }
+  .role { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+  .role strong { color: var(--text); font-weight: 500; }
+  .kn { font-family: "Noto Sans Kannada", sans-serif; color: var(--gold); font-size: 13.5px; margin-top: 6px; letter-spacing: .3px; }
+
+  /* social row */
+  .socials { display: flex; justify-content: center; gap: 10px; margin: 20px 0 28px; }
+  .socials a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line); color: var(--text); transition: all .2s; }
+  .socials a:hover { border-color: var(--line-strong); color: var(--gold); transform: translateY(-2px); }
+  .socials a.off { opacity: .3; pointer-events: none; }
+  .socials svg { width: 18px; height: 18px; }
+
+  /* now building card */
+  .now {
+    padding: 18px; margin-bottom: 14px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(212,180,122,0.10), rgba(255,255,255,0.02));
+    border: 1px solid var(--line-strong);
+  }
+  .now-head { display: flex; align-items: center; justify-content: space-between; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(111,207,151,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(111,207,151,0); } 100% { box-shadow: 0 0 0 0 rgba(111,207,151,0); } }
+  .now h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 20px; margin: 10px 0 4px; }
+  .now p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.07); margin: 14px 0 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #b8955a, var(--gold)); width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1) .4s; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+  .now .cta { display: inline-flex; margin-top: 14px; font-size: 13.5px; font-weight: 500; color: var(--bg);
+    background: var(--gold); padding: 9px 14px; border-radius: 10px; text-decoration: none; transition: filter .2s; }
+  .now .cta:hover { filter: brightness(1.08); }
+  .now .cta.off { background: rgba(255,255,255,0.08); color: var(--muted); pointer-events: none; }
+
+  /* links */
+  .section-label { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 24px 2px 10px; font-weight: 600; }
+  .links { display: flex; flex-direction: column; gap: 10px; }
+  .link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text); text-decoration: none;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .link:hover { background: var(--surface-hover); border-color: var(--line-strong); transform: translateY(-2px); }
+  .link:hover .arrow { transform: translateX(3px); color: var(--gold); }
+  .ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); }
+  .ico svg { width: 19px; height: 19px; }
+  .txt { flex: 1; min-width: 0; }
+  .t { font-size: 15px; font-weight: 500; }
+  .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arrow { color: var(--muted); transition: transform .2s, color .2s; }
+  .arrow svg { width: 16px; height: 16px; display: block; }
+  .link.soon { pointer-events: none; }
+  .link.soon .ico, .link.soon .txt { opacity: .5; }
+  .badge { font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(212,180,122,.35); padding: 4px 9px; border-radius: 99px; }
+
+  /* collab */
+  .collab { margin-top: 24px; padding: 18px; border-radius: var(--radius); border: 1px dashed var(--line); text-align: center; }
+  .collab p { font-size: 13.5px; color: var(--muted); }
+  .collab .mail { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); padding: 9px 14px; border-radius: 10px; cursor: pointer; transition: border-color .2s; font-family: inherit; }
+  .collab .mail:hover { border-color: var(--line-strong); }
+  .collab .mail svg { width: 15px; height: 15px; color: var(--gold); }
+
+  footer { margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .3px; }
+  footer em { font-style: normal; color: var(--gold); }
+
+  /* toast */
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+    background: #1a1a1c; border: 1px solid var(--line-strong); color: var(--text); font-size: 13px;
+    padding: 10px 16px; border-radius: 99px; transition: all .3s; z-index: 10; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* entrance */
+  .rise { opacity: 0; transform: translateY(12px); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rise { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar rise">
+    <button class="icon-btn" id="share" aria-label="Share this page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+    </button>
+  </div>
+
+  <header class="rise" style="animation-delay:.05s">
+    <div class="avatar-wrap"><div class="avatar" id="avatar">VR</div></div>
+    <h1>Vishnu Reddy</h1>
+    <p class="role"><strong>Founder, Vardheon</strong> · Building apps &amp; games<br>AI and tech, explained in Kannada</p>
+    <p class="kn">ಕನ್ನಡದಲ್ಲಿ AI, ಸರಳವಾಗಿ</p>
+  </header>
+
+  <div class="socials rise" id="socials" style="animation-delay:.1s"></div>
+
+  <section class="now rise" style="animation-delay:.15s">
+    <div class="now-head">
+      <span class="eyebrow">Now building</span>
+      <span class="live"><span class="dot"></span>In development</span>
+    </div>
+    <h2 id="now-title"></h2>
+    <p id="now-desc"></p>
+    <div class="bar"><span id="now-bar"></span></div>
+    <div class="bar-meta"><span>Progress</span><span id="now-pct"></span></div>
+    <a class="cta" id="now-cta" target="_blank" rel="noopener">Join early access</a>
+  </section>
+
+  <div class="section-label rise" style="animation-delay:.2s">Links</div>
+  <nav class="links" id="links"></nav>
+
+  <section class="collab rise" id="collab">
+    <p>Brand collaborations &amp; partnerships</p>
+    <button class="mail" id="mail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <span id="mail-text"></span>
+    </button>
+  </section>
+
+  <footer class="rise">© <span id="yr"></span> Vardheon · <em>Growth that lasts.</em></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   EDIT EVERYTHING HERE
+   Leave a url as "" and that item shows as "Soon".
+   ========================================================= */
+const CONFIG = {
+  photo: "",                       // e.g. "photo.jpg" (put the file next to index.html)
+  email: "",                       // e.g. "you@gmail.com"  (collab box hides when empty)
+
+  nowBuilding: {
+    title: "Ludo, reimagined",
+    desc: "A fast, modern Ludo game for Android. Play with friends, anywhere.",
+    progress: null,                // 0 to 100, or null to hide the bar
+    url: ""                        // early-access form or Play Store link
+  },
+
+  socials: {
+    instagram: "https://www.instagram.com/vishnuvardhanareddy.io/",
+    whatsapp:  "",
+    youtube:   "",
+    github:    "https://github.com/vishnuvardhana-vardheon"
+  },
+
+  links: [
+    { title: "Free AI Tools Guide",  sub: "Best free tools, in Kannada", url: "", icon: "spark" },
+    { title: "WhatsApp Channel",     sub: "Daily AI updates in Kannada",               url: "", icon: "chat" },
+    { title: "Vardheon",             sub: "Apps & games I'm building",     url: "https://vardheon.netlify.app", icon: "globe" },
+    { title: "YouTube",              sub: "Long-form breakdowns",                       url: "", icon: "play" }
+  ]
+};
+/* ========================================================= */
+
+const SVG = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = {
+  spark:  '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  chat:   '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/>',
+  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  play:   '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>',
+  whatsapp:  '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/><path d="M9 9.5c0 2.5 2 5 5 5.5l1-1.2-1.6-.8-.7.7c-.9-.4-1.6-1.1-2-2l.7-.7-.8-1.6z" fill="currentColor" stroke="none"/>',
+  youtube:   '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"/>',
+  github:    '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'
+};
+const ARROW = SVG('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const ext = a => { a.target = "_blank"; a.rel = "noopener"; };
+
+/* avatar */
+if (CONFIG.photo) document.getElementById("avatar").innerHTML = `<img src="${CONFIG.photo}" alt="Vishnu Reddy">`;
+
+/* socials */
+const soc = document.getElementById("socials");
+for (const [k, url] of Object.entries(CONFIG.socials)) {
+  const a = document.createElement("a");
+  a.setAttribute("aria-label", k);
+  a.innerHTML = SVG(ICONS[k]);
+  if (url) { a.href = url; ext(a); } else a.className = "off";
+  soc.appendChild(a);
+}
+
+/* now building */
+const nb = CONFIG.nowBuilding;
+document.getElementById("now-title").textContent = nb.title;
+document.getElementById("now-desc").textContent = nb.desc;
+if (typeof nb.progress === "number") {
+  document.getElementById("now-pct").textContent = nb.progress + "%";
+  requestAnimationFrame(() => setTimeout(() => document.getElementById("now-bar").style.width = nb.progress + "%", 50));
+} else { document.querySelector(".bar").remove(); document.querySelector(".bar-meta").remove(); }
+const cta = document.getElementById("now-cta");
+if (nb.url) cta.href = nb.url; else { cta.classList.add("off"); cta.textContent = "Early access opening soon"; cta.removeAttribute("target"); }
+
+/* links */
+const nav = document.getElementById("links");
+CONFIG.links.forEach((l, i) => {
+  const a = document.createElement("a");
+  a.className = "link rise" + (l.url ? "" : " soon");
+  a.style.animationDelay = (0.25 + i * 0.06) + "s";
+  if (l.url) { a.href = l.url; ext(a); }
+  a.innerHTML = `<span class="ico">${SVG(ICONS[l.icon])}</span><span class="txt"><div class="t"></div><div class="s"></div></span>` +
+    (l.url ? `<span class="arrow">${ARROW}</span>` : `<span class="badge">Soon</span>`);
+  a.querySelector(".t").textContent = l.title;
+  a.querySelector(".s").textContent = l.sub;
+  nav.appendChild(a);
+});
+
+/* collab */
+const collab = document.getElementById("collab");
+collab.style.animationDelay = (0.3 + CONFIG.links.length * 0.06) + "s";
+if (!CONFIG.email) collab.style.display = "none";
+else {
+  document.getElementById("mail-text").textContent = CONFIG.email;
+  document.getElementById("mail").onclick = async () => {
+    try { await navigator.clipboard.writeText(CONFIG.email); toast("Email copied"); }
+    catch { location.href = "mailto:" + CONFIG.email; }
+  };
+}
+
+/* share */
+document.getElementById("share").onclick = async () => {
+  const data = { title: document.title, url: location.href };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
+  } catch {}
+};
+
+/* toast + year */
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

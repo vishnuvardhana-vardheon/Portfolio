@@ -61,17 +61,20 @@ Commit. GitHub Pages updates in about a minute. Or send both links to Claude to 
 
 Until `endpoint` is filled in, the form still works: it shows the steps and opens WhatsApp with the tester's details, so you can add them by hand.
 
-## 5. WhatsApp: free auto-reply
+## 5. WhatsApp: only for registered testers
 
-The page's **"Also send it to my WhatsApp"** button opens a chat with you, pre-filled with the tester's Gmail. Make WhatsApp answer automatically:
+The **"Also send it to my WhatsApp"** button appears only after the script confirms the signup. It opens a chat with you pre-filled with the tester's **Ref** (e.g. LM-0007), name and Gmail, so you can match it to the Sheet before replying.
 
-1. Use the **WhatsApp Business** app on 9108992322 (free; you can move your existing number and keep chats).
-2. **Settings → Business tools → Greeting message** → turn on → message:
-   > Thanks for joining Ludo early access! Do these 3 steps with your Gmail:
+Don't put the tester links in a WhatsApp *Greeting message*: that goes to everyone who messages you. Use a **Quick reply** instead:
+
+1. WhatsApp Business → **Settings → Business tools → Quick replies → +**
+2. Shortcut: `ludo`
+3. Message:
+   > You're registered for Ludo Masti! Do these 3 steps with the same Gmail:
    > 1) Join: https://groups.google.com/g/vardheon-ludo-testers
    > 2) Accept: https://play.google.com/apps/testing/com.vishnu.ludo
    > 3) Install: https://play.google.com/store/apps/details?id=com.vishnu.ludo
-3. Recipients: **Everyone**. (A greeting message goes to new chats, and to people who haven't messaged you in 14 days.)
+4. When a registration message arrives, check its Ref in the Sheet, type `/ludo` and send.
 
 ## 6. Optional: fully automatic WhatsApp (paid)
 

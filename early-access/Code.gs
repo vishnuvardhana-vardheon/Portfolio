@@ -14,11 +14,11 @@
 
 const SETTINGS = {
   SHEET_NAME: 'Testers',
-  APP_NAME:   'Ludo',
+  APP_NAME:   'Ludo Masti',
   FROM_NAME:  'Vishnu · Vardheon',
 
   // Your tester Google Group (set "Who can join" to "Anyone on the web can ask/join").
-  GROUP_URL:  'https://groups.google.com/g/YOUR-GROUP-NAME',
+  GROUP_URL:  'https://groups.google.com/g/vardheon-ludo-testers',
   OPT_IN_URL: 'https://play.google.com/apps/testing/com.vishnu.ludo',
   STORE_URL:  'https://play.google.com/store/apps/details?id=com.vishnu.ludo',
   WHATSAPP_CHAT: 'https://wa.me/919108992322',
@@ -33,7 +33,7 @@ const SETTINGS = {
   WA_API_VERSION: 'v21.0'
 };
 
-const HEADERS = ['Timestamp', 'Name', 'Email', 'WhatsApp', 'Source', 'Email sent', 'WhatsApp sent', 'Notes'];
+const HEADERS = ['Timestamp', 'Name', 'Email', 'WhatsApp', 'Source', 'Email sent', 'WhatsApp sent', 'Notes', 'Ref'];
 
 /** Health check: open the Web App URL in a browser to confirm it's live. */
 function doGet() {
@@ -61,11 +61,12 @@ function doPost(e) {
       // Already signed up: re-send the email so they don't get stuck.
       sendInviteEmail_(name, email);
       sheet.getRange(existingRow, 8).setValue('Re-sent ' + new Date().toISOString());
-      return json_({ ok: true, duplicate: true });
+      return json_({ ok: true, duplicate: true, ref: refFor_(existingRow) });
     }
 
     sheet.appendRow([new Date(), name, email, "'" + phone, source, 'pending', SETTINGS.WA_ENABLED ? 'pending' : 'off', '']);
     const row = sheet.getLastRow();
+    sheet.getRange(row, 9).setValue(refFor_(row));
 
     let emailStatus = 'yes';
     try { sendInviteEmail_(name, email); }
@@ -79,7 +80,7 @@ function doPost(e) {
       sheet.getRange(row, 7).setValue(waStatus);
     }
 
-    return json_({ ok: true });
+    return json_({ ok: true, ref: refFor_(row) });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'Something went wrong. Please try again.' });
@@ -167,6 +168,11 @@ function sendWhatsApp_(name, phone) {
     payload: JSON.stringify(payload), muteHttpExceptions: true
   });
   if (res.getResponseCode() >= 300) throw new Error(res.getContentText().slice(0, 200));
+}
+
+/** Short reference shown to the tester and stored in the sheet, e.g. LM-0007. */
+function refFor_(row) {
+  return 'LM-' + String(row - 1).padStart(4, '0');
 }
 
 function escape_(s) {

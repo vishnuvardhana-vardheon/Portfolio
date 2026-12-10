@@ -215,7 +215,7 @@
         <div class="app-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><b></b></div>
         <div>
           <div class="eyebrow"><span class="dot"></span>Closed testing · Open now</div>
-          <h2 id="app-name">Ludo</h2>
+          <h2 id="app-name">Ludo Masti</h2>
           <div class="meta">by Vardheon · Android</div>
         </div>
       </div>
@@ -250,7 +250,7 @@
   <div class="grab"></div>
 
   <form id="ea-form" novalidate>
-    <h3 id="ea-title">Join Ludo early access</h3>
+    <h3 id="ea-title">Join Ludo Masti early access</h3>
     <p class="sub">Use the Gmail on your Android phone. That's the account Google Play needs to let you in.</p>
     <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
     <div class="field"><label for="f-email">Gmail address</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required>
@@ -258,7 +258,7 @@
     <div class="field"><label for="f-phone">WhatsApp number</label>
       <div class="phone"><input class="cc" id="f-cc" name="cc" value="+91" inputmode="tel" aria-label="Country code"><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" required></div></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="check"><input type="checkbox" id="f-ok" required>I agree to receive the tester invite and Ludo updates on email and WhatsApp. I can opt out anytime.</label>
+    <label class="check"><input type="checkbox" id="f-ok" required>I agree to receive the tester invite and Ludo Masti updates on email and WhatsApp. I can opt out anytime.</label>
     <div class="err" id="err"></div>
     <button class="btn btn-gold" type="submit" id="submit">Get my invite</button>
   </form>
@@ -290,12 +290,12 @@ const CONFIG = {
   whatsapp: "919108992322",          // country code + number, no + or spaces
 
   app: {
-    name: "Ludo",
+    name: "Ludo Masti",
     desc: "A fast, modern take on the classic. Play with friends and family, anywhere.",
     // Paste your Apps Script Web App URL here (see early-access/SETUP.md).
-    // While empty, signups are sent to your WhatsApp instead.
-    endpoint: "",
-    groupUrl: "",                    // e.g. "https://groups.google.com/g/vardheon-ludo-testers"
+    // Required: the WhatsApp button only appears after the script confirms the signup.
+    endpoint: "https://script.google.com/macros/s/AKfycbxfVno2mIqtBwz3_G9J7V7GilWhxBIM7BuzqqkaHqEuF4S4aaUzYlaYZgah6zdqcIli/exec",
+    groupUrl: "https://groups.google.com/g/vardheon-ludo-testers",
     optInUrl: "https://play.google.com/apps/testing/com.vishnu.ludo",
     storeUrl: "https://play.google.com/store/apps/details?id=com.vishnu.ludo"
   },
@@ -399,33 +399,33 @@ $("ea-form").addEventListener("submit", async (e) => {
   const fullPhone = cc + phone;
   const btn = $("submit"); btn.disabled = true; btn.textContent = "Sending your invite…";
 
-  let emailed = false;
-  if (CONFIG.app.endpoint) {
-    try {
-      const body = new URLSearchParams({ name, email, phone: fullPhone, source: "links-page" });
-      const res = await fetch(CONFIG.app.endpoint, { method: "POST", body });
-      const j = await res.json();
-      if (!j.ok) throw new Error(j.error || "Something went wrong. Please try again.");
-      emailed = true;
-    } catch (x) {
-      btn.disabled = false; btn.textContent = "Get my invite";
-      const known = x instanceof Error && !(x instanceof TypeError) && !(x instanceof SyntaxError);
-      return err.textContent = known ? x.message : "Couldn't connect. Please try again.";
-    }
+  if (!CONFIG.app.endpoint) {
+    btn.disabled = false; btn.textContent = "Get my invite";
+    return err.textContent = "Signups are paused right now. Please try again later.";
   }
-  showDone({ name, email, fullPhone, emailed });
+  let ref = "";
+  try {
+    const body = new URLSearchParams({ name, email, phone: fullPhone, source: "links-page" });
+    const res = await fetch(CONFIG.app.endpoint, { method: "POST", body });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+    ref = j.ref || "";
+  } catch (x) {
+    btn.disabled = false; btn.textContent = "Get my invite";
+    const known = x instanceof Error && !(x instanceof TypeError) && !(x instanceof SyntaxError);
+    return err.textContent = known ? x.message : "Couldn't connect. Please try again.";
+  }
+  showDone({ name, email, ref });
 });
 
-function showDone({ name, email, emailed }) {
+function showDone({ name, email, ref }) {
   $("ea-form").hidden = true; $("ea-done").hidden = false;
-  $("done-sub").textContent = emailed
-    ? `Invite sent to ${email}. Check Promotions or Spam if you don't see it. You can also finish right here, in this order:`
-    : `Tap the WhatsApp button below to receive your invite. You can also finish right here, in this order:`;
+  $("done-sub").textContent = `Invite sent to ${email}${ref ? " (ref " + ref + ")" : ""}. Check Promotions or Spam if you don't see it. You can also finish right here, in this order:`;
 
   const steps = [];
   if (CONFIG.app.groupUrl) steps.push({ t: "Join the tester group", s: "One tap, with the same Gmail", url: CONFIG.app.groupUrl });
   steps.push({ t: "Become a tester", s: "Accept the invite on Google Play", url: CONFIG.app.optInUrl });
-  steps.push({ t: "Install Ludo", s: "Download from the Play Store", url: CONFIG.app.storeUrl });
+  steps.push({ t: "Install Ludo Masti", s: "Download from the Play Store", url: CONFIG.app.storeUrl });
   $("steps").innerHTML = "";
   steps.forEach(st => {
     const a = document.createElement("a"); a.className = "step"; a.href = st.url; ext(a);
@@ -434,9 +434,7 @@ function showDone({ name, email, emailed }) {
     $("steps").appendChild(a);
   });
 
-  const msg = emailed
-    ? `Hi Vishnu, I just joined Ludo early access. My Gmail: ${email}. Please send me the tester link.`
-    : `Hi Vishnu, I'd like Ludo early access.\nName: ${name}\nGmail: ${email}`;
+  const msg = `Hi Vishnu, I registered for Ludo Masti early access.\nRef: ${ref || "-"}\nName: ${name}\nGmail: ${email}\nPlease send me the tester link.`;
   $("wa-btn").href = waLink(msg);
 }
 
